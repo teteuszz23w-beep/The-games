@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Games</title>
+  <style>
+    :root{
+      --bg: #14004b;
+      --muted: #7a6fb3;
+    }
+    *{box-sizing: border-box}
+    body {
+      margin: 0;
+      padding: 40px;
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: "Arial", sans-serif;
+      color: white;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:18px;
+    }
+
+    /* título igual à imagem */
+    .title {
+      width:100%;
+      text-align:center;
+      font-size:28px;
+      color:var(--muted);
+      letter-spacing:2px;
+      margin: 6px 0 30px 0;
+      font-weight:400;
+    }
+
+    /* menu inicial */
+    .menu {
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      align-items:flex-start;
+    }
+
+    .btn {
+      padding:10px 20px;
+      font-size:20px;
+      border:3px solid white;
+      border-radius:10px;
+      background: rgba(255,255,255,0.05);
+      color:white;
+      cursor:pointer;
+      user-select:none;
+      transition: all .20s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); transform: scale(1.03); }
+
+    /* páginas internas */
+    .page { display:none; width:100%; height: calc(100vh - 120px); align-items:center; justify-content:center; text-align:center; }
+    .page.active { display:flex; flex-direction:column; gap:18px; }
+
+    /* lista de executores */
+    .exec-list { display:flex; flex-direction:column; gap:14px; align-items:center; }
+
+    .exec-card {
+      width: 360px;
+      max-width: 92%;
+      padding: 12px 16px;
+      border-radius:12px;
+      border:3px solid white;
+      background: rgba(255,255,255,0.03);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .exec-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 10px 30px rgba(0,0,0,0.45); background: rgba(255,255,255,0.06); }
+
+    .exec-logo {
+      width:52px;
+      height:52px;
+      border-radius:8px;
+      object-fit:contain;
+      background:transparent;
+      flex: 0 0 52px;
+    }
+
+    .exec-info { display:flex; flex-direction:column; align-items:flex-start; gap:6px; flex:1; }
+    .exec-title { font-size:18px; color:var(--muted); letter-spacing:1px; font-weight:600; }
+    .exec-link {
+      display:inline-block;
+      padding:8px 12px;
+      font-size:14px;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      border:2px solid white;
+      background: rgba(255,255,255,0.04);
+      transition: background .16s ease, transform .12s ease;
+    }
+    .exec-link:hover { background: rgba(255,255,255,0.18); transform: scale(1.03); }
+
+    .back {
+      margin-top:6px;
+      padding:8px 14px;
+      border-radius:8px;
+      border:2px solid white;
+      background:transparent;
+      color:white;
+      text-decoration:none;
+      cursor:pointer;
+    }
+    .back:hover { background: rgba(255,255,255,0.12); }
+
+    @media (max-width:600px){
+      .title{ font-size:22px; margin-bottom:12px; }
+      .btn{ font-size:18px; padding:10px 18px; }
+      .exec-card{ width:95%; padding:10px; }
+      .exec-logo{ width:46px; height:46px; flex:0 0 46px; }
+      .exec-title{ font-size:16px; }
+      .exec-link{ font-size:13px; padding:7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <h1 class="title">THE GAMES</h1>
+    <div class="menu" aria-label="Menu principal">
+      <div class="btn" onclick="openPage('executores')">EXECUTORES</div>
+      <div class="btn" onclick="openPage('scripts')">SCRIPTS</div>
+    </div>
+  </div>
+
+  <!-- EXECUTORES -->
+  <div id="executores" class="page" role="main" aria-labelledby="exec-heading">
+    <h1 id="exec-heading" class="title">EXECUTORES</h1>
+
+    <div class="exec-list">
+      <!-- KRNL -->
+      <div class="exec-card" title="KRNL">
+        <img class="exec-logo" src="https://wearedevs.net/favicon.ico" alt="Logo KRNL (WeAreDevs)"/>
+        <div class="exec-info">
+          <div class="exec-title">KRNL EXECUTOR</div>
+          <a class="exec-link" href="https://wearedevs.net/d/Krnl" target="_blank" rel="noopener noreferrer">🔗 Acessar KRNL</a>
+        </div>
+      </div>
+
+      <!-- Delta Exploits -->
+      <div class="exec-card" title="Delta Exploits">
+        <img class="exec-logo" src="https://deltaexploits.gg/favicon.ico" alt="Logo Delta Exploits"/>
+        <div class="exec-info">
+          <div class="exec-title">DELTA EXPLOITS</div>
+          <a class="exec-link" href="https://deltaexploits.gg/" target="_blank" rel="noopener noreferrer">🔗 Acessar Delta Exploits</a>
+        </div>
+      </div>
+
+      <!-- Fluxus -->
+      <div class="exec-card" title="Fluxus">
+        <img class="exec-logo" src="https://fluxus.team/favicon.ico" alt="Logo Fluxus"/>
+        <div class="exec-info">
+          <div class="exec-title">FLUXUS EXECUTOR</div>
+          <a class="exec-link" href="https://fluxus.team/" target="_blank" rel="noopener noreferrer">🔗 Acessar Fluxus</a>
+        </div>
+      </div>
+
+      <!-- Codex -->
+      <div class="exec-card" title="Codex">
+        <img class="exec-logo" src="https://codex.lol/favicon.ico" alt="Logo Codex"/>
+        <div class="exec-info">
+          <div class="exec-title">CODEX EXECUTOR</div>
+          <a class="exec-link" href="https://codex.lol/" target="_blank" rel="noopener noreferrer">🔗 Acessar Codex</a>
+        </div>
+      </div>
+
+      <!-- Arceus -->
+      <div class="exec-card" title="Arceus">
+        <img class="exec-logo" src="https://arceusx.com/favicon.ico" alt="Logo Arceus"/>
+        <div class="exec-info">
+          <div class="exec-title">ARCEUS EXECUTOR</div>
+          <a class="exec-link" href="https://arceusx.com/" target="_blank" rel="noopener noreferrer">🔗 Acessar Arceus</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="back" onclick="openPage('home')">⬅️ Voltar</button>
+  </div>
+
+  <!-- SCRIPTS -->
+  <div id="scripts" class="page">
+    <h1 class="title">SCRIPTS</h1>
+    <p style="opacity:.9">Em breve...</p>
+    <button class="back" onclick="openPage('home')">⬅️ Voltar</button>
+  </div>
+
+  <script>
+    function openPage(id){
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  </script>
+</body>
+</html>
